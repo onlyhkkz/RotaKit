@@ -1,6 +1,6 @@
 {
   "name": "rotakit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Dependency-free calculation toolkit for taxi, courier and mobility operations.",
   "type": "module",
   "license": "MIT",
