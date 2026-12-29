@@ -1,9 +1,19 @@
 # Changelog
 
-## 0.1.0 — initial release candidate
+## 0.1.1
 
-- Configurable taxi fare and courier pay calculators.
+- Added an interactive public playground.
+- Updated npm installation instructions.
+- Added repository, homepage and issue tracker metadata.
+- Configured a trusted npm publishing workflow.
+- Improved project documentation.
+
+## 0.1.0
+
+- Initial public release.
+- Taxi fare and courier pay calculators.
 - Fuel and mixed-fuel expense calculations.
-- Commission, commission-tax and net earnings calculations.
-- ESM exports and TypeScript declarations.
-- Input validation, examples and automated tests.
+- Commission and net earnings calculations.
+- TypeScript declarations and ESM exports.
+- 24 automated tests.
+- MIT license.
