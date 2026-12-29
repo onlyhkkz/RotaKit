@@ -10,7 +10,7 @@ RotaKit helps developers build taxi, courier and driver-focused applications wit
 
 ## Live Demo
 
-Try the interactive calculator directly in your browser:
+Try the interactive calculator directly in your browser (the playground may lag behind the latest library release):
 
 [Open RotaKit Playground](https://rotakit-mobility-toolkit.botanicalcord9.chatgpt.site)
 
@@ -24,7 +24,9 @@ Try the interactive calculator directly in your browser:
 - Hourly and per-kilometer profitability
 - TypeScript support
 - No runtime dependencies
-- 24 automated tests
+- Cash/card settlement reconciliation
+- Electric vehicle energy and charging cost estimation
+- 45 automated tests
 
 ## Installation
 
@@ -68,10 +70,69 @@ console.log(fare.total);
 | calculateFuelMix | Calculate mixed-fuel expenses |
 | calculateCommission | Calculate platform fees |
 | calculateEarnings | Estimate net driver earnings |
+| calculateSettlement | Reconcile cash and platform-collected revenue, deductions and payouts |
+| calculateElectricCost | Estimate EV charging costs and losses |
 
 All input and result types are exported through the package entry point.
 
 Monetary inputs use integer minor units, such as cents or grosz. Use one consistent currency per calculation. Currency conversion is not included.
+
+## Settlement example (v0.2.0+)
+
+Use one consistent currency in minor units. These are illustrative values, not any platform's official fee schedule.
+
+```typescript
+import { calculateSettlement } from "rotakit";
+
+const s = calculateSettlement({
+  cashCollected: 15000,
+  platformCollected: 35000,
+  commissionPolicy: {
+    ratePercent: 25,
+    taxOnCommissionPercent: 23
+  },
+  credits: 1000,
+  partnerFees: 2100,
+  deductions: [677],
+  openingBalance: -500,
+  payoutsReceived: 10000
+});
+
+console.log(s.grossRevenue); // 50000 = PLN 500.00
+console.log(s.driverRevenueAfterDeductions); // 32848
+console.log(s.expectedPayout); // 17348
+console.log(s.remainingBalance); // 7348
+```
+
+- Cash collected by the driver counts toward gross revenue, but never adds to the amount the platform owes.
+- Use pre-fee revenue; do not deduct fees again if your statement already reports net amounts.
+- Choose either a `commissionPolicy` for estimation or `actualPlatformFees` from the statement, not both.
+- `commissionableRevenue` defaults to gross revenue and cannot exceed it.
+- Enter `credits`, `partnerFees`, and `deductions` only if they have not already been counted; partner fees paid independently belong in operating expenses instead.
+- `openingBalance` is signed. Positive means the platform owes the driver; negative means the driver owes the platform.
+- `expectedPayout` = platform-collected revenue + credits + opening balance − total deductions.
+- `remainingBalance` = expected payout − payouts received + payments made to the platform.
+- `driverRevenueAfterDeductions` excludes opening balances and actual transfers, and does not subtract vehicle operating expenses. It is not tax or profit accounting.
+
+## Electric vehicle charging example (v0.2.0+)
+
+```typescript
+import { calculateElectricCost } from "rotakit";
+
+const ev = calculateElectricCost({
+  distanceKm: 200,
+  kWhPer100Km: 18,
+  pricePerKWh: 150,
+  chargingEfficiencyPercent: 90,
+  sessionFees: [350]
+});
+
+console.log(ev.batteryKWh); // 36 kWh
+console.log(ev.gridKWh); // 40 kWh
+console.log(ev.totalCost); // 6350 = PLN 63.50
+```
+
+Energy consumption is battery-side. Grid energy is battery energy divided by charging efficiency (0–100%, excluding zero). Use 100% if the input consumption already includes charging losses. Energy cost is rounded to the closest minor unit, then fixed fees are added.
 
 ## Calculation Policy
 
@@ -80,6 +141,8 @@ Monetary inputs use integer minor units, such as cents or grosz. Use one consist
 - Fuel costs are based on distance, consumption and price per liter.
 - Commission calculations support percentage fees, tax on commission and fixed fees.
 - Net earnings subtract operating expenses and platform fees from total revenue.
+- Settlement statements distinguish the driver's direct receipts from platform-collected revenue and outstanding transfers.
+- EV expense estimates account for energy lost during charging and optional fixed fees.
 - Invalid numerical inputs throw a RangeError.
 - Net earnings may be negative.
 
@@ -92,6 +155,7 @@ npm ci
 npm run typecheck
 npm test
 npm run example
+npm run example:settlement
 ```
 
 ## Project Status
@@ -104,9 +168,9 @@ The API is experimental. No endorsement by or integration with any ride-hailing 
 
 - Configurable regional tariff adapters
 - Expanded testing and documentation
-- Electric vehicle cost calculations
-- Platform settlement reconciliation
-- Integration with driver-focused applications
+- Multi-platform statement aggregation
+- Expanded EV charging tariff support
+- Additional integrations with driver-focused applications
 
 ## Resources
 

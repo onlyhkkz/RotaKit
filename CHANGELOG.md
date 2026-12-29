@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- Added cash/card settlement reconciliation with actual or estimated commission, deductions, carry-over balances and received transfers.
+- Added electric vehicle charging cost estimates, charging efficiency and session fees.
+- Added 21 automated tests (45 total), a runnable example and API documentation.
+- Preserved existing calculation APIs.
+
 ## 0.1.1
 
 - Added an interactive public playground.
