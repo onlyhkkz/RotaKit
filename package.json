@@ -5,13 +5,37 @@
   "type": "module",
   "license": "MIT",
   "author": "Ömer Faruk Hakkoz",
-  "engines": { "node": ">=20" },
+  "homepage": "https://rotakit-mobility-toolkit.botanicalcord9.chatgpt.site",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/onlyhkkz/RotaKit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/onlyhkkz/RotaKit/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "sideEffects": false,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js", "default": "./dist/index.js" } },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
   "files": ["dist", "README.md", "LICENSE"],
-  "keywords": ["taxi", "courier", "mobility", "fare", "fuel", "earnings", "typescript"],
+  "keywords": [
+    "taxi",
+    "courier",
+    "mobility",
+    "fare",
+    "fuel",
+    "earnings",
+    "typescript"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
@@ -19,5 +43,7 @@
     "example": "npm run build && node examples/driver-day.mjs",
     "prepack": "npm run build"
   },
-  "devDependencies": { "typescript": "5.9.3" }
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
 }
