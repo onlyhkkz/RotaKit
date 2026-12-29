@@ -123,3 +123,23 @@ Contributions and feedback are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 ## License
 
 MIT License.
+
+
+## Real-World Integration
+
+RotaKit is now integrated into RotaDesk — Driver & Courier,
+a driver-focused application developed by the same maintainer.
+
+RotaDesk uses the published RotaKit v0.1.1 package for:
+
+- Taxi fare estimation
+- Net earnings calculations
+- Earnings per hour and kilometer
+- Offline calculation support
+
+The integration has been validated against 10,000
+generated fare calculation scenarios.
+
+RotaDesk is currently a private first-party application.
+This integration represents a practical use case,
+not independent third-party adoption.
