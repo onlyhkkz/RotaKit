@@ -1,0 +1,29 @@
+# RotaKit roadmap
+
+RotaKit is an early-stage, independent MIT-licensed toolkit. This roadmap is a set of proposed priorities, not a promise of delivery dates or adoption.
+
+## Available
+
+- Configurable taxi, courier, fuel, commission and earnings calculations.
+- Cash and platform settlement reconciliation and EV energy costs.
+- Revenue-target and break-even planning (v0.3.0).
+- Dependency-free ESM/TypeScript API, tests, npm and an interactive playground.
+
+## Next contributions
+
+| Priority | Task | Acceptance criteria |
+|---|---|---|
+| Good first issue | Fuel mix documentation | Explain distance vs. consumption allocation with an illustrative LPG/petrol example and a verified expected total. |
+| Good first issue | API error documentation | Add a table of invalid inputs, expected RangeErrors and examples; verify examples in tests. |
+| Help wanted | Real-world statement fixtures | Provide anonymized or synthetic cash/card scenarios, document gross vs. net, and add independent golden expected results. |
+| Help wanted | Browser integration | Add a minimal ESM example running without a framework and document how to bundle it. |
+| Design discussion | Multi-platform aggregation | Propose a currency-safe aggregation contract that prevents duplicate payouts and fees before implementation. |
+| Design discussion | Regional tariff adapters | Propose opt-in adapters with dated primary tariff sources; no hardcoded universal platform rates. |
+
+## Longer term
+
+- Document tax and rounding assumptions explicitly.
+- Evaluate tiered EV tariffs and time-based charging fees with real use cases.
+- Improve interoperability with other openly maintained mobility tools.
+
+Start a focused [issue](https://github.com/onlyhkkz/RotaKit/issues/new/choose) before major API changes. Please do not share real passenger data, private statements, tokens or credentials.

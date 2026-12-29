@@ -14,3 +14,5 @@ export { calculateSettlement } from "./settlement.js";
 export type { SettlementInput, Settlement } from "./settlement.js";
 export { calculateElectricCost } from "./electric.js";
 export type { ElectricUsage, ElectricCost } from "./electric.js";
+export { calculateRevenueTarget } from "./revenue-target.js";
+export type { RevenueTargetInput, RevenueTarget } from "./revenue-target.js";

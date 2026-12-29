@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- Added `calculateRevenueTarget` for break-even and conservative gross revenue targets.
+- Added 16 automated tests, including 3,000 deterministic target checks (61 test cases total).
+- Added a runnable planning example, calculation model and contribution roadmap.
+- Added issue and PR templates and community conduct guidance.
+
 ## 0.2.0
 
 - Added cash/card settlement reconciliation with actual or estimated commission, deductions, carry-over balances and received transfers.

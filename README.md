@@ -26,7 +26,8 @@ Try the interactive calculator directly in your browser (the playground may lag 
 - No runtime dependencies
 - Cash/card settlement reconciliation
 - Electric vehicle energy and charging cost estimation
-- 45 automated tests
+- Shift revenue targets and break-even planning
+- 61 automated tests
 
 ## Installation
 
@@ -72,6 +73,7 @@ console.log(fare.total);
 | calculateEarnings | Estimate net driver earnings |
 | calculateSettlement | Reconcile cash and platform-collected revenue, deductions and payouts |
 | calculateElectricCost | Estimate EV charging costs and losses |
+| calculateRevenueTarget | Calculate conservative break-even and target gross revenue |
 
 All input and result types are exported through the package entry point.
 
@@ -148,6 +150,23 @@ Energy consumption is battery-side. Grid energy is battery energy divided by cha
 
 Calculations use JavaScript numerical arithmetic and component-level rounding. RotaKit is not a certified taximeter or accounting system. Example rates are illustrative and do not represent official platform tariffs.
 
+## Revenue target (v0.3.0+)
+
+```typescript
+import { calculateRevenueTarget } from "rotakit";
+const plan = calculateRevenueTarget({
+  operatingCosts: [12000, 5000], // PLN 170 combined
+  targetNet: 20000, // PLN 200 desired net
+  effectiveFeeBasisPoints: 2500, // 25% combined fee
+  hoursWorked: 10,
+  distanceKm: 200
+});
+console.log(plan.breakEvenGross); // 22667 (PLN 226.67)
+console.log(plan.requiredGross); // 49334 (PLN 493.34)
+```
+
+This conservative planning estimate assumes a flat effective fee below 100% and rounds required revenue upward. It does not model tiered commissions or individual transaction rounding. See the [calculation model](docs/calculation-model.md).
+
 ## Development
 
 ```bash
@@ -156,6 +175,7 @@ npm run typecheck
 npm test
 npm run example
 npm run example:settlement
+npm run example:target
 ```
 
 ## Project Status
@@ -164,13 +184,9 @@ RotaKit is an early-stage open-source project inspired by practical taxi and cou
 
 The API is experimental. No endorsement by or integration with any ride-hailing platform is claimed.
 
-## Roadmap
+## Roadmap and contributing
 
-- Configurable regional tariff adapters
-- Expanded testing and documentation
-- Multi-platform statement aggregation
-- Expanded EV charging tariff support
-- Additional integrations with driver-focused applications
+See [ROADMAP.md](ROADMAP.md) for prioritized contribution tasks and acceptance criteria. Read the [calculation model](docs/calculation-model.md) for unit, rounding and settlement assumptions.
 
 ## Resources
 
@@ -194,12 +210,13 @@ MIT License.
 RotaKit is now integrated into RotaDesk — Driver & Courier,
 a driver-focused application developed by the same maintainer.
 
-RotaDesk uses the published RotaKit v0.1.1 package for:
+RotaDesk uses the published RotaKit v0.2.0 package for:
 
 - Taxi fare estimation
 - Net earnings calculations
 - Earnings per hour and kilometer
 - Offline calculation support
+- Settlement reconciliation and EV charging calculators
 
 The integration has been validated against 10,000
 generated fare calculation scenarios.
