@@ -18,3 +18,5 @@ export { calculateRevenueTarget } from "./revenue-target.js";
 export type { RevenueTargetInput, RevenueTarget } from "./revenue-target.js";
 export { calculateShiftSummary, calculateTripProfit } from "./operations.js";
 export type { ShiftStatement, ShiftSummaryInput, ShiftSummary, TripProfitInput, TripProfit } from "./operations.js";
+export { parseEarningsCsv, summarizeEarnings } from "./reports.js";
+export type { EarningsRecord, EarningsCsvColumns, EarningsCsvOptions, EarningsPeriod, EarningsTotals, EarningsReport, EarningsReportOptions } from "./reports.js";

@@ -8,6 +8,7 @@ RotaKit is an early-stage, independent MIT-licensed toolkit. This roadmap is a s
 - Cash and platform settlement reconciliation and EV energy costs.
 - Revenue-target and break-even planning (v0.3.0).
 - Multi-platform shift summaries and individual trip profitability (v0.4.0).
+- Configurable CSV earnings import and period/platform summaries (v0.5.0).
 - Dependency-free ESM/TypeScript API, tests, npm and an interactive playground.
 
 ## Next contributions
@@ -20,6 +21,16 @@ RotaKit is an early-stage, independent MIT-licensed toolkit. This roadmap is a s
 | Help wanted | Browser integration | Add a minimal ESM example running without a framework and document how to bundle it. |
 | Help wanted | Multi-platform input adapters | Add anonymized statement fixtures and prove that adapters preserve gross revenue, IDs and deductions without double counting. |
 | Design discussion | Regional tariff adapters | Propose opt-in adapters with dated primary tariff sources; no hardcoded universal platform rates. |
+
+## Planned development sequence
+
+- v0.6: Driver dashboard, local history and charts.
+- v0.7: Account and storage design, with privacy and data-export controls.
+- v0.8: Opt-in live driver/courier map; only consenting users of the application, not private competitor GPS feeds.
+- v0.9: Authorized fleet tools and privacy-preserving aggregate density.
+- v1.0: Stable APIs, documentation, and release review.
+
+These versions are tentative targets, not commitments.
 
 ## Longer term
 
