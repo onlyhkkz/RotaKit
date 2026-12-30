@@ -1,6 +1,6 @@
 {
   "name": "rotakit",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Dependency-free calculation toolkit for taxi, courier and mobility operations.",
   "type": "module",
   "license": "MIT",
@@ -49,7 +49,8 @@
     "example": "npm run build && node examples/driver-day.mjs",
     "prepack": "npm run build",
     "example:settlement": "npm run build && node examples/settlement-and-ev.mjs",
-    "example:target": "npm run build && node examples/revenue-target.mjs"
+    "example:target": "npm run build && node examples/revenue-target.mjs",
+    "example:operations": "npm run build && node examples/operations.mjs"
   },
   "devDependencies": {
     "typescript": "5.9.3"

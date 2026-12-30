@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0
+
+- Add `calculateShiftSummary` for independent statements in one currency, with duplicate-ID checks, shared expenses, and separate receivables/payables.
+- Add `calculateTripProfit` for paid and unpaid kilometers, trip time, vehicle costs and actual or estimated platform fees.
+- Add 25 automated tests (86 total), worked examples and calculation-model documentation.
+- Existing calculation APIs remain unchanged.
+
 ## 0.3.0
 
 - Added `calculateRevenueTarget` for break-even and conservative gross revenue targets.
