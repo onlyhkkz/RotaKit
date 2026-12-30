@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0
+
+- Add dependency-free CSV earnings import with configurable columns, delimiter and decimal precision.
+- Add daily, Monday-start weekly, monthly and per-platform reports, inclusive date filtering, and duplicate/mixed-currency validation.
+- Document normalized gross-revenue inputs, mapping limitations and synthetic fixtures.
+- Expand automated coverage to 114 tests.
+
 ## 0.4.0
 
 - Add `calculateShiftSummary` for independent statements in one currency, with duplicate-ID checks, shared expenses, and separate receivables/payables.

@@ -33,7 +33,9 @@ Try the interactive calculator directly in your browser (the playground may lag 
 - Shift revenue targets and break-even planning
 - Multi-platform shift summaries with separate receivables and payables
 - Trip profitability including unpaid pickup distance and working time
-- 86 automated tests
+- CSV earnings import with configurable column mapping and decimal formats
+- Daily, weekly and monthly earnings reports with platform totals
+- 114 automated tests
 
 ## Installation
 
@@ -82,6 +84,8 @@ console.log(fare.total);
 | calculateRevenueTarget | Calculate conservative break-even and target gross revenue |
 | calculateShiftSummary | Combine independent settlement statements and shared operating costs |
 | calculateTripProfit | Estimate individual trip profitability, including unpaid kilometers |
+| parseEarningsCsv | Import normalized or explicitly mapped CSV earnings entries |
+| summarizeEarnings | Aggregate daily, weekly, monthly and per-platform earnings |
 
 All input and result types are exported through the package entry point.
 
@@ -275,3 +279,21 @@ generated fare calculation scenarios.
 RotaDesk is currently a private first-party application.
 This integration represents a practical use case,
 not independent third-party adoption.
+
+## Earnings CSV import and reporting
+
+Use a documented normalized CSV layout, or map the exact headers from your own report. RotaKit does not assume a universal Uber/Bolt export format; actual provider files must be mapped and verified. Only gross (before-fee) revenue and separately stated deductions are accepted; payout transfers are not revenue.
+
+```typescript
+import { parseEarningsCsv, summarizeEarnings } from "rotakit";
+
+const records = parseEarningsCsv(
+  "id,date,platform,currency,grossRevenue,tips,platformFees,operatingCosts\n" +
+  "r1,2026-12-28,Uber,PLN,100.00,10,25,15\n" +
+  "r2,2026-12-28,Bolt,PLN,200.00,0,50,20"
+);
+const report = summarizeEarnings(records, { currency: "PLN", period: "week" });
+console.log(report.totals.netEarnings); // 20000 minor units = PLN 200.00
+```
+
+See the [CSV report guide](docs/earnings-reports.md) for mappings, currency precision, date grouping, and limitations; run `npm run example:reports` for a synthetic example.
