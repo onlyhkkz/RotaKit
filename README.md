@@ -31,7 +31,9 @@ Try the interactive calculator directly in your browser (the playground may lag 
 - Cash/card settlement reconciliation
 - Electric vehicle energy and charging cost estimation
 - Shift revenue targets and break-even planning
-- 61 automated tests
+- Multi-platform shift summaries with separate receivables and payables
+- Trip profitability including unpaid pickup distance and working time
+- 86 automated tests
 
 ## Installation
 
@@ -78,6 +80,8 @@ console.log(fare.total);
 | calculateSettlement | Reconcile cash and platform-collected revenue, deductions and payouts |
 | calculateElectricCost | Estimate EV charging costs and losses |
 | calculateRevenueTarget | Calculate conservative break-even and target gross revenue |
+| calculateShiftSummary | Combine independent settlement statements and shared operating costs |
+| calculateTripProfit | Estimate individual trip profitability, including unpaid kilometers |
 
 All input and result types are exported through the package entry point.
 
@@ -171,6 +175,48 @@ console.log(plan.requiredGross); // 49334 (PLN 493.34)
 
 This conservative planning estimate assumes a flat effective fee below 100% and rounds required revenue upward. It does not model tiered commissions or individual transaction rounding. See the [calculation model](docs/calculation-model.md).
 
+## Operational reports (v0.4.0+)
+
+Calculate an overall shift across independent platform statements:
+
+```typescript
+import { calculateShiftSummary, calculateTripProfit } from "rotakit";
+
+const shift = calculateShiftSummary({
+  currency: "PLN",
+  statements: [
+    { id: "a-01", currency: "PLN", settlement: {
+      cashCollected: 15000, platformCollected: 35000, actualPlatformFees: 15000
+    } },
+    { id: "b-01", currency: "PLN", settlement: {
+      cashCollected: 10000, platformCollected: 10000,
+      commissionPolicy: { ratePercent: 20 }
+    } }
+  ],
+  operatingCosts: [7000],
+  hoursWorked: 10,
+  distanceKm: 200
+});
+console.log(shift.netEarnings); // 44000 = PLN 440.00
+console.log(shift.receivable);  // 26000
+console.log(shift.payable);     // 0
+
+const trip = calculateTripProfit({
+  grossRevenue: 5000,
+  tips: 500,
+  paidDistanceKm: 8,
+  unpaidDistanceKm: 2,
+  totalMinutes: 30,
+  costPerKm: 80,
+  commissionPolicy: { ratePercent: 25 },
+  otherCosts: [200]
+});
+console.log(trip.netProfit); // 3250 = PLN 32.50
+console.log(trip.netPerHour); // 6500 = PLN 65.00
+```
+
+Use a unique statement ID for each **non-overlapping** period record. Matching currency labels are required; there is no exchange-rate conversion. Duplicate IDs are rejected, but the caller must avoid overlapping data with different IDs. Shared operating costs must not repeat fees already withheld in the statements. Opening balances and actual payouts affect outstanding balances, not current-period net earnings. Trip costs apply to both paid and unpaid distance; rates and vehicle expenses are caller-supplied estimates. See [the calculation model](docs/calculation-model.md) for all assumptions and [the runnable example](examples/operations.mjs).
+
 ## Development
 
 ```bash
@@ -180,6 +226,7 @@ npm test
 npm run example
 npm run example:settlement
 npm run example:target
+npm run example:operations
 ```
 
 ## Project Status

@@ -16,3 +16,5 @@ export { calculateElectricCost } from "./electric.js";
 export type { ElectricUsage, ElectricCost } from "./electric.js";
 export { calculateRevenueTarget } from "./revenue-target.js";
 export type { RevenueTargetInput, RevenueTarget } from "./revenue-target.js";
+export { calculateShiftSummary, calculateTripProfit } from "./operations.js";
+export type { ShiftStatement, ShiftSummaryInput, ShiftSummary, TripProfitInput, TripProfit } from "./operations.js";
