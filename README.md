@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./rotakit-logo.png" alt="RotaKit logo" width="420">
+</p>
+
 # RotaKit
 
 [![npm version](https://img.shields.io/npm/v/rotakit)](https://www.npmjs.com/package/rotakit)
